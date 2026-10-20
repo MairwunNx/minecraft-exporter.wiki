@@ -4,7 +4,7 @@ Without a token the exporter reads what WorldAPI shows to every visitor: the ser
 
 | Permission | What it adds |
 |---|---|
-| `server:read` | Plugins and their versions, Mo’Bosses' counts, and what crowds each world: items on the ground, villagers, pets, named mobs, the busiest chunks with their hoppers |
+| `server:read` | Plugins and their versions, and what crowds each world: items on the ground, villagers, pets, named mobs, the busiest chunks with their hoppers |
 | `players:private` | Where each online player stands |
 | `chat:read` | Chat messages, in all and per player. WorldAPI also needs `events.chat: true` in its config to record chat |
 | `system:read` | The host: load, memory, swap, the disk under the server folder, container limits, open files, the process's memory, Java |

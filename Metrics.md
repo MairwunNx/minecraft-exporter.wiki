@@ -161,16 +161,11 @@ From `GET /worlds/<world>/entities/summary`, on the statistics cadence.
 
 ## Plugins (`server:read`)
 
-From `GET /server/plugins` and `GET /extensions/mobosses/stats`, on the statistics cadence.
+From `GET /server/plugins`, on the statistics cadence.
 
 | Metric | Type | Labels | What it shows |
 |---|---|---|---|
 | `minecraft_plugin_enabled` | gauge | `plugin`, `version` | A plugin on the server: 1 while enabled |
-| `minecraft_mobosses_alive` | gauge | | [Mo’Bosses](https://github.com/MairwunNx/mobosses) bosses alive now |
-| `minecraft_mobosses_spawned_total` | counter | `type`, `class` | Mo’Bosses bosses spawned |
-| `minecraft_mobosses_killed_total` | counter | `type`, `class` | Mo’Bosses bosses killed |
-
-The Mo’Bosses metrics appear only when the plugin shares its data through WorldAPI.
 
 ## Host (`system:read`)
 

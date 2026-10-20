@@ -11,7 +11,7 @@ The exporter reads WorldAPI on every scrape and answers with constant metrics: e
 | `internal/collector/server.go` | Server, performance, JVM, worlds, online players |
 | `internal/collector/stats.go` | Player statistics from leaderboards, cached and refreshed a batch per scrape |
 | `internal/collector/events.go` | Counters fed by `GET /events`, counted from the exporter's start |
-| `internal/collector/private.go` | What a token opens: the host, the console, plugins, moderation, Mo’Bosses, what crowds each world |
+| `internal/collector/private.go` | What a token opens: the host, the console, plugins, moderation, what crowds each world |
 
 ## One scrape
 
@@ -22,7 +22,7 @@ The exporter reads WorldAPI on every scrape and answers with constant metrics: e
 
 ## Slow data
 
-Leaderboards, the player list, plugins, moderation, Mo’Bosses, and each world's entity summary cost a request each and change slowly. They sit in a queue: each scrape refreshes the stalest items older than `EXPORTER_STATS_INTERVAL`, 6 at a time anonymously or 12 with a token. This keeps a scrape within WorldAPI's anonymous limit of 120 requests a minute with bursts of 30. An item that fails keeps its last answer.
+Leaderboards, the player list, plugins, moderation, and each world's entity summary cost a request each and change slowly. They sit in a queue: each scrape refreshes the stalest items older than `EXPORTER_STATS_INTERVAL`, 6 at a time anonymously or 12 with a token. This keeps a scrape within WorldAPI's anonymous limit of 120 requests a minute with bursts of 30. An item that fails keeps its last answer.
 
 ## Events and console lines
 
