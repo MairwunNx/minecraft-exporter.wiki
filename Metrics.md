@@ -68,7 +68,7 @@ From `GET /worlds` and `GET /server/performance`, on every scrape.
 | `minecraft_world_entities_by_type` | gauge | `world`, `type` | Entities of the world's most common types, as WorldAPI names them |
 | `minecraft_world_block_entities` | gauge | `world` | Block entities, like chests and hoppers, in loaded chunks |
 | `minecraft_world_players` | gauge | `world` | Players in the world |
-| `minecraft_world_days_total` | counter | `world` | Days the world has lived |
+| `minecraft_world_days` | gauge | `world` | Days the world has lived; `/time set` can move it back. Called `minecraft_world_days_total`, a counter, before 3.0.0 |
 | `minecraft_world_time_ticks` | gauge | `world` | Time of day, from 0 at sunrise to 23999 |
 | `minecraft_world_raining` | gauge | `world` | 1 while it rains or snows |
 | `minecraft_world_thundering` | gauge | `world` | 1 during a thunderstorm |
