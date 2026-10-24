@@ -22,7 +22,7 @@ The exporter reads WorldAPI on every scrape and answers with constant metrics: e
 
 ## Slow data
 
-Leaderboards, the player list, plugins, moderation, and each world's entity summary cost a request each and change slowly. They sit in a queue: each scrape refreshes the stalest items older than `EXPORTER_STATS_INTERVAL`, 6 at a time anonymously or 12 with a token. This keeps a scrape within WorldAPI's anonymous limit of 120 requests a minute with bursts of 30. An item that fails keeps its last answer.
+Leaderboards, the player list, plugins, moderation, and each world's entity summary cost a request each and change slowly. They sit in a queue: each scrape refreshes the stalest items older than `EXPORTER_STATS_INTERVAL`, 6 at a time anonymously or 12 with a token. This keeps a scrape within WorldAPI's anonymous limit of 120 requests a minute with bursts of 30. An item that fails keeps its last answer for five intervals or 10 minutes, whichever is longer, then its metrics drop; a world that unloads takes its summary away at once.
 
 ## Events and console lines
 
