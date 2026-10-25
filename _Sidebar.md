@@ -3,6 +3,7 @@
 **For server owners**
 
 - [Installation](Installation)
+- [Singleplayer](Singleplayer)
 - [Configuration](Configuration)
 - [WorldAPI token](WorldAPI-token)
 - [Prometheus](Prometheus)

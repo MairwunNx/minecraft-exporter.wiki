@@ -14,12 +14,13 @@ From `GET /server`, on every scrape.
 | Metric | Type | Labels | What it shows |
 |---|---|---|---|
 | `minecraft_up` | gauge | | 1 when WorldAPI answered the last scrape, 0 when it didn't |
-| `minecraft_info` | gauge | `brand`, `minecraft_version`, `build`, `api_version`, `worldapi_version` | Always 1; the server's software and versions |
+| `minecraft_info` | gauge | `brand`, `minecraft_version`, `build`, `api_version`, `worldapi_version`, `platform`, `side` | Always 1; the server's software and versions, and where WorldAPI runs: `platform` is `paper`, `fabric`, or `neoforge`, `side` is `dedicated`, or `integrated` for a singleplayer world. WorldAPI before 4.2.0 reads as `paper` and `dedicated` |
 | `minecraft_start_time_seconds` | gauge | | When the server started, in Unix seconds |
 | `minecraft_players_online` | gauge | | Players online now |
 | `minecraft_players_max` | gauge | | The player limit |
 | `minecraft_tick_rate` | gauge | | Ticks per second the server aims for |
 | `minecraft_tick_frozen` | gauge | | 1 while the game's ticks are frozen |
+| `minecraft_paused` | gauge | | 1 while a singleplayer game is paused, so nothing ticks |
 | `minecraft_whitelist_enabled` | gauge | | 1 when only whitelisted players may join |
 | `minecraft_datapacks_enabled` | gauge | | Datapacks enabled, built-in ones included |
 | `minecraft_players_known` | gauge | | Players who have ever joined (from `GET /players`, on the statistics cadence) |
@@ -165,7 +166,7 @@ From `GET /server/plugins`, on the statistics cadence.
 
 | Metric | Type | Labels | What it shows |
 |---|---|---|---|
-| `minecraft_plugin_enabled` | gauge | `plugin`, `version` | A plugin on the server: 1 while enabled |
+| `minecraft_plugin_enabled` | gauge | `plugin`, `version`, `kind` | A plugin or mod on the server: 1 while enabled; `kind` is `plugin` on Paper, `mod` on Fabric and NeoForge |
 
 ## Host (`system:read`)
 
