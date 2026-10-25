@@ -30,7 +30,7 @@ docker compose up -d
 
 Open `http://localhost:3000` and log in as admin / admin. The dashboard notices a singleplayer world by `side="integrated"`: it hides the server's players, console, and chat, and shows “Your world” instead, with whether the game is paused, play time, level, deaths, diamonds, advancements, health and food, and your mods. Status reads “Paused” while you are in the game's menu.
 
-Prometheus scrapes the exporter at `host.docker.internal:10059`, so the exporter keeps its default address, `:10059`. Grafana opens on this computer only.
+Prometheus scrapes the exporter at `host.docker.internal:10059`, so the exporter keeps its default address, `:10059`, on every network interface: on a shared network, close port 10059 in your firewall, since the metrics carry what your token reads. Grafana opens on this computer only.
 
 ## Stop it
 
