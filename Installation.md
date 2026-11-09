@@ -15,7 +15,7 @@ Pick one way to run it: Docker Compose, a ready stack from `examples/`, `docker 
          WORLDAPI_URL: http://minecraft:8110/api/v1
    ```
 
-   `WORLDAPI_URL` points at WorldAPI and ends in `/api/v1`. Here `minecraft` is the server's service name; use yours.
+   `WORLDAPI_URL` points at WorldAPI and ends in `/api/v1`. Here `minecraft` is the server's service name: use yours.
 2. Start it: `docker compose up -d minecraft-exporter`.
 3. Check it as [“Check that it works”](#check-that-it-works) says.
 
@@ -44,7 +44,7 @@ The image runs on amd64 and arm64. Besides `latest`, it carries tags for each re
    WORLDAPI_URL=http://your-server:8110/api/v1 docker compose up -d
    ```
 
-   Add `WORLDAPI_TOKEN=…` before `docker compose` to read with a token. The dashboard's chat, event, and console tables need one; read [WorldAPI token](WorldAPI-token) before you set it.
+   Add `WORLDAPI_TOKEN=…` before `docker compose` to read with a token. The dashboard's chat, event, and console tables need one. Read [WorldAPI token](WorldAPI-token) before you set it.
 4. Open Grafana at `http://localhost:3000` and log in as admin / admin.
 
 Without `WORLDAPI_URL` the stack reads `http://host.docker.internal:8110/api/v1`: a WorldAPI on the same machine.
@@ -71,7 +71,7 @@ docker run -d --name minecraft-exporter -p 10059:10059 \
 ## Check that it works
 
 1. Open `http://localhost:10059/metrics`. The page lists metrics that start with `minecraft_`.
-2. Look for `minecraft_up 1`: WorldAPI answered. `0` means it didn't; see [Troubleshooting](Troubleshooting).
+2. Look for `minecraft_up 1`: WorldAPI answered. `0` means it didn't: see [Troubleshooting](Troubleshooting).
 3. Player statistics arrive a few at a time, so give them a minute or two of scrapes.
 
 `/healthz` answers `ok` while the exporter runs, for a container health check.

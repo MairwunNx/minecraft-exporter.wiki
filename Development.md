@@ -13,7 +13,7 @@
 
 ## Adding a metric
 
-- Count the requests. A new endpoint costs WorldAPI requests on every scrape; slow data (once a minute or rarer) joins the batched queue in `privateItems()` instead.
+- Count the requests. A new endpoint costs WorldAPI requests on every scrape. Slow data (once a minute or rarer) joins the batched queue in `privateItems()` instead.
 - Data behind a permission goes through `allowed()` and `done()` with the endpoint's name.
 - Change the [minecraft-grafana](https://github.com/MairwunNx/minecraft-grafana) dashboard in the same go when a metric is added, renamed, or changes meaning, and the [Metrics](Metrics) page here.
 - Add the change to `CHANGELOG.md` under the next version.

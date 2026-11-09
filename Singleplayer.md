@@ -34,6 +34,6 @@ Prometheus scrapes the exporter at `host.docker.internal:10059`, so the exporter
 
 ## Stop it
 
-`docker compose down` stops the stack and keeps the history; `docker compose down -v` throws it away.
+`docker compose down` stops the stack and keeps the history, and `docker compose down -v` throws it away.
 
 Next: [Metrics](Metrics).

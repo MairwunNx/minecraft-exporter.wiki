@@ -21,7 +21,7 @@ A release builds binaries and the image and publishes them in one GitHub Actions
 5. Publishes the GitHub release `vX.Y.Z` with the notes and the archives.
 6. Starts `ship-plugin.yml` in [MairwunNx/minecraft](https://github.com/MairwunNx/minecraft), which moves Moonlands to the new image. This step needs the `FAMILY_ACTIONS_TOKEN` secret.
 
-Never delete or re-tag a published release; finish a half-failed one by hand.
+Never delete or re-tag a published release. Finish a half-failed one by hand.
 
 The container package must stay public (GitHub → Packages → minecraft-exporter → Package settings), or `docker pull` asks for a login.
 

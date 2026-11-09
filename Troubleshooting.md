@@ -22,7 +22,7 @@ They arrive a batch per scrape, so the first full set takes a minute or two. If 
 
 ## Metrics behind a permission are missing
 
-1. Check `minecraft_exporter_endpoint_allowed`. An endpoint at `0` means the token lacks its permission; [WorldAPI token](WorldAPI-token) says which one each needs.
+1. Check `minecraft_exporter_endpoint_allowed`. An endpoint at `0` means the token lacks its permission. [WorldAPI token](WorldAPI-token) says which one each needs.
 2. After you add a permission to the token, wait up to 10 minutes: the exporter asks a closed endpoint again after that.
 3. Chat counts also need `events.chat: true` in WorldAPI's config.
 
@@ -32,7 +32,7 @@ Event, chat, and console counters count from the exporter's start, and the first
 
 ## `minecraft_exporter_request_errors_total` grows
 
-Each failed WorldAPI request counts here with its endpoint. Only that endpoint's metrics drop; the rest of the scrape still arrives. Common causes: timeouts on a busy server, WorldAPI's rate limit (429), or a server restart. A refusal for a missing permission never counts here.
+Each failed WorldAPI request counts here with its endpoint. Only that endpoint's metrics drop, and the rest of the scrape still arrives. Common causes: timeouts on a busy server, WorldAPI's rate limit (429), or a server restart. A refusal for a missing permission never counts here.
 
 ## Many player series
 

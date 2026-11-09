@@ -15,7 +15,7 @@ Prometheus asks the exporter for metrics on every scrape, and the exporter asks 
 
    The `instance` label names the server on the dashboard. Without it, the dashboard shows `minecraft-exporter:10059`.
 2. Reload Prometheus.
-3. Open Prometheus' “Targets” page: the `minecraft` job shows “UP”. Query `minecraft_up`; it returns `1`.
+3. Open Prometheus' “Targets” page: the `minecraft` job shows “UP”. Query `minecraft_up`: it returns `1`.
 
 ## Many servers
 

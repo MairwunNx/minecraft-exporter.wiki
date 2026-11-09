@@ -22,11 +22,11 @@ The exporter reads WorldAPI on every scrape and answers with constant metrics: e
 
 ## Slow data
 
-Leaderboards, the player list, plugins, moderation, and each world's entity summary cost a request each and change slowly. They sit in a queue: each scrape refreshes the stalest items older than `EXPORTER_STATS_INTERVAL`, 6 at a time anonymously or 12 with a token. This keeps a scrape within WorldAPI's anonymous limit of 120 requests a minute with bursts of 30. An item that fails keeps its last answer for five intervals or 10 minutes, whichever is longer, then its metrics drop; a world that unloads takes its summary away at once.
+Leaderboards, the player list, plugins, moderation, and each world's entity summary cost a request each and change slowly. They sit in a queue: each scrape refreshes the stalest items older than `EXPORTER_STATS_INTERVAL`, 6 at a time anonymously or 12 with a token. This keeps a scrape within WorldAPI's anonymous limit of 120 requests a minute with bursts of 30. An item that fails keeps its last answer for five intervals or 10 minutes, whichever is longer, then its metrics drop. A world that unloads takes its summary away at once.
 
 ## Events and console lines
 
-`GET /events` and `GET /server/logs` feed counters. The first poll only marks where to start, so counters count from the exporter's start like any Prometheus counter. Events are read by time and id, up to 50 pages of 200 per scrape. Known event types and advancement frames start at zero, so the first event shows as an increase; plugins' recorded topics join them from `GET /extensions`.
+`GET /events` and `GET /server/logs` feed counters. The first poll only marks where to start, so counters count from the exporter's start like any Prometheus counter. Events are read by time and id, up to 50 pages of 200 per scrape. Known event types and advancement frames start at zero, so the first event shows as an increase. Plugins' recorded topics join them from `GET /extensions`.
 
 ## Permissions
 
@@ -35,7 +35,7 @@ A refusal (401 or 403) is not an error. The exporter marks the endpoint as close
 ## Rules for metrics
 
 - Names start with `minecraft_` and follow Prometheus conventions: `_total` for counters, base units (seconds, bytes, meters).
-- A released name never changes; a rename is a major version.
+- A released name never changes: a rename is a major version.
 - Labels stay bounded: worlds, entity types (the top ten WorldAPI names), players, event types, death causes. Never a label from free text, such as a chat message.
 
 Next: [Development](Development).

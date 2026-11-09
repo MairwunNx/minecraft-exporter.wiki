@@ -14,7 +14,7 @@ From `GET /server`, on every scrape.
 | Metric | Type | Labels | What it shows |
 |---|---|---|---|
 | `minecraft_up` | gauge | | 1 when WorldAPI answered the last scrape, 0 when it didn't |
-| `minecraft_info` | gauge | `brand`, `minecraft_version`, `build`, `api_version`, `worldapi_version`, `platform`, `side` | Always 1; the server's software and versions, and where WorldAPI runs: `platform` is `paper`, `fabric`, or `neoforge`, `side` is `dedicated`, or `integrated` for a singleplayer world. WorldAPI before 4.2.0 reads as `paper` and `dedicated` |
+| `minecraft_info` | gauge | `brand`, `minecraft_version`, `build`, `api_version`, `worldapi_version`, `platform`, `side` | Always 1: the server's software and versions, and where WorldAPI runs. `platform` is `paper`, `fabric`, or `neoforge`, `side` is `dedicated`, or `integrated` for a singleplayer world. WorldAPI before 4.2.0 reads as `paper` and `dedicated` |
 | `minecraft_start_time_seconds` | gauge | | When the server started, in Unix seconds |
 | `minecraft_players_online` | gauge | | Players online now |
 | `minecraft_players_max` | gauge | | The player limit |
@@ -32,7 +32,7 @@ From `GET /server/performance`, on every scrape.
 | Metric | Type | Labels | What it shows |
 |---|---|---|---|
 | `minecraft_tps` | gauge | `window`: `1m`, `5m`, `15m` | Ticks per second, averaged over the window |
-| `minecraft_tick_duration_seconds` | gauge | `quantile`: `0.5`, `0.95`, `0.99`, `1` | How long a tick takes over recent ticks; `1` is the slowest |
+| `minecraft_tick_duration_seconds` | gauge | `quantile`: `0.5`, `0.95`, `0.99`, `1` | How long a tick takes over recent ticks. `1` is the slowest |
 | `minecraft_tick_duration_average_seconds` | gauge | | The average tick over recent ticks |
 | `minecraft_cpu_usage_ratio` | gauge | `scope`: `process`, `system` | CPU in use, from 0 to 1 across every core |
 | `minecraft_cpu_cores` | gauge | | CPU cores the server sees |
@@ -63,13 +63,13 @@ From `GET /worlds` and `GET /server/performance`, on every scrape.
 
 | Metric | Type | Labels | What it shows |
 |---|---|---|---|
-| `minecraft_world_info` | gauge | `world`, `environment`: `normal`, `nether`, `the_end` | Always 1; a world and its environment |
+| `minecraft_world_info` | gauge | `world`, `environment`: `normal`, `nether`, `the_end` | Always 1: a world and its environment |
 | `minecraft_world_chunks_loaded` | gauge | `world` | Chunks loaded |
 | `minecraft_world_entities` | gauge | `world` | Entities in loaded chunks |
 | `minecraft_world_entities_by_type` | gauge | `world`, `type` | Entities of the world's most common types, as WorldAPI names them |
 | `minecraft_world_block_entities` | gauge | `world` | Block entities, like chests and hoppers, in loaded chunks |
 | `minecraft_world_players` | gauge | `world` | Players in the world |
-| `minecraft_world_days` | gauge | `world` | Days the world has lived; `/time set` can move it back. Called `minecraft_world_days_total`, a counter, before 3.0.0 |
+| `minecraft_world_days` | gauge | `world` | Days the world has lived. `/time set` can move it back. Called `minecraft_world_days_total`, a counter, before 3.0.0 |
 | `minecraft_world_time_ticks` | gauge | `world` | Time of day, from 0 at sunrise to 23999 |
 | `minecraft_world_raining` | gauge | `world` | 1 while it rains or snows |
 | `minecraft_world_thundering` | gauge | `world` | 1 during a thunderstorm |
@@ -81,7 +81,7 @@ From `GET /players/online`, on every scrape. Only with `EXPORTER_PLAYERS=true`.
 
 | Metric | Type | Labels | What it shows |
 |---|---|---|---|
-| `minecraft_player_info` | gauge | `player`, `uuid`, `world`, `gamemode` | Always 1; a player online now, their world and game mode |
+| `minecraft_player_info` | gauge | `player`, `uuid`, `world`, `gamemode` | Always 1: a player online now, their world and game mode |
 | `minecraft_player_ping_seconds` | gauge | `player` | Ping |
 | `minecraft_player_health` | gauge | `player` | Health, 20 when full |
 | `minecraft_player_food` | gauge | `player` | The hunger bar, 20 when full |
@@ -113,8 +113,8 @@ From `GET /leaderboards/<statistic>` and `GET /players`, refreshed every `EXPORT
 | `minecraft_player_ancient_debris_mined_total` | counter | `netherite` | Ancient debris mined |
 | `minecraft_player_experience_gained_total` | counter | `experience` | Experience points gained, as WorldAPI counts them |
 | `minecraft_player_advancements` | gauge | `advancements` | Advancements finished, recipes left out |
-| `minecraft_player_first_join_timestamp_seconds` | gauge | (`GET /players`) | When the player first joined, in Unix seconds; only per player |
-| `minecraft_player_last_seen_timestamp_seconds` | gauge | (`GET /players`) | When the player was last online, in Unix seconds; only per player |
+| `minecraft_player_first_join_timestamp_seconds` | gauge | (`GET /players`) | When the player first joined, in Unix seconds. Only per player |
+| `minecraft_player_last_seen_timestamp_seconds` | gauge | (`GET /players`) | When the player was last online, in Unix seconds. Only per player |
 
 ## Activity
 
@@ -123,7 +123,7 @@ From `GET /events`, on every scrape. Counters since start: the first scrape only
 | Metric | Type | Labels | What it shows |
 |---|---|---|---|
 | `minecraft_events_total` | counter | `type` | Events WorldAPI recorded, by type: `player.join`, `player.leave`, `player.kick`, `player.death`, `player.advancement`, `player.chat`, and the recorded topics of plugins that share data through WorldAPI, like boss kills |
-| `minecraft_deaths_total` | counter | `cause`, `killer` | Player deaths by cause and the killer's entity type; `killer` is empty when nothing killed the player |
+| `minecraft_deaths_total` | counter | `cause`, `killer` | Player deaths by cause and the killer's entity type. `killer` is empty when nothing killed the player |
 | `minecraft_advancements_total` | counter | `frame`: `task`, `goal`, `challenge` | Advancements players made |
 | `minecraft_first_joins_total` | counter | | Players who joined for the first time |
 
@@ -133,7 +133,7 @@ From `GET /events`. WorldAPI records chat only with `events.chat: true` in its c
 
 | Metric | Type | Labels | What it shows |
 |---|---|---|---|
-| `minecraft_player_chat_messages_total` | counter | `player` | Chat messages a player sent; only per player |
+| `minecraft_player_chat_messages_total` | counter | `player` | Chat messages a player sent. Only per player |
 
 Chat also shows as `type="player.chat"` in `minecraft_events_total`.
 
@@ -156,7 +156,7 @@ From `GET /worlds/<world>/entities/summary`, on the statistics cadence.
 | `minecraft_world_villagers` | gauge | `world` | Villagers in loaded chunks |
 | `minecraft_world_named_mobs` | gauge | `world` | Mobs with a name tag |
 | `minecraft_world_tamed_mobs` | gauge | `world` | Tamed animals |
-| `minecraft_chunk_entities` | gauge | `world`, `chunk` | Entities in the world's five busiest chunks; `chunk` is `x,z` in chunk coordinates |
+| `minecraft_chunk_entities` | gauge | `world`, `chunk` | Entities in the world's five busiest chunks. `chunk` is `x,z` in chunk coordinates |
 | `minecraft_chunk_block_entities` | gauge | `world`, `chunk` | Block entities in those chunks |
 | `minecraft_chunk_hoppers` | gauge | `world`, `chunk` | Hoppers in those chunks |
 
@@ -166,7 +166,7 @@ From `GET /server/plugins`, on the statistics cadence.
 
 | Metric | Type | Labels | What it shows |
 |---|---|---|---|
-| `minecraft_plugin_enabled` | gauge | `plugin`, `version`, `kind` | A plugin or mod on the server: 1 while enabled; `kind` is `plugin` on Paper, `mod` on Fabric and NeoForge |
+| `minecraft_plugin_enabled` | gauge | `plugin`, `version`, `kind` | A plugin or mod on the server: 1 while enabled. `kind` is `plugin` on Paper, `mod` on Fabric and NeoForge |
 
 ## Host (`system:read`)
 
@@ -188,7 +188,7 @@ From `GET /server/system`, on every scrape. A metric stays absent when the host 
 | `minecraft_process_open_files` | gauge | | Files the server has open |
 | `minecraft_process_max_open_files` | gauge | | The most files the server may open |
 | `minecraft_process_resident_memory_bytes` | gauge | | Memory the server's process holds, the JVM's own included |
-| `minecraft_java_info` | gauge | `name`, `vendor`, `version` | Always 1; the Java runtime the server runs on |
+| `minecraft_java_info` | gauge | `name`, `vendor`, `version` | Always 1: the Java runtime the server runs on |
 
 ## Console (`logs:read`)
 
@@ -215,7 +215,7 @@ From `GET /server/bans`, `/server/ops`, and `/server/whitelist`, on the statisti
 |---|---|---|---|
 | `minecraft_exporter_scrape_duration_seconds` | gauge | | How long reading WorldAPI took |
 | `minecraft_exporter_endpoint_allowed` | gauge | `endpoint` | 1 when WorldAPI lets the exporter read an endpoint, 0 when the token lacks its permission |
-| `minecraft_exporter_request_errors_total` | counter | `target`, `endpoint` | WorldAPI requests that failed; a refusal (401, 403) doesn't count. Only on `/metrics` |
-| `minecraft_exporter_build_info` | gauge | `version`, `goversion` | Always 1; the exporter's version. Only on `/metrics` |
+| `minecraft_exporter_request_errors_total` | counter | `target`, `endpoint` | WorldAPI requests that failed. A refusal (401, 403) doesn't count. Only on `/metrics` |
+| `minecraft_exporter_build_info` | gauge | `version`, `goversion` | Always 1: the exporter's version. Only on `/metrics` |
 
 `/metrics` also carries the standard `go_*` and `process_*` metrics of the exporter itself. `target` is `default` for the server at `WORLDAPI_URL`, or the name from the targets file.
